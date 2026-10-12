@@ -48,3 +48,7 @@ PRODUCT_COPY_FILES += \
 # Init scripts
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/init/init.miuicamera.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.miuicamera.rc
+
+# Watermark font daemon
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/bin/wmfontd.sh:$(TARGET_COPY_OUT_VENDOR)/bin/miuicamera_wmfontd.sh

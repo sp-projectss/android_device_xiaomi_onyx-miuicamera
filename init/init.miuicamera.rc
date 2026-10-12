@@ -3,3 +3,19 @@ on post-fs-data
     symlink /odm/etc/camera/73.png /data/vendor/camera/73.png
     chown cameraserver camera /data/vendor/camera/72.png
     chown cameraserver camera /data/vendor/camera/73.png
+
+# The watermark baked into the saved JPEG is drawn with the hardcoded MiSans
+# typefaces while the preview uses the system font; keep the two in sync.
+service miuicamera_wmfont /system/bin/sh /vendor/bin/miuicamera_wmfontd.sh daemon
+    class late_start
+    user root
+    group root
+    seclabel u:r:miuicamera_wmfont:s0
+
+# The watermark baked into the saved JPEG is drawn with the hardcoded MiSans
+# typefaces while the preview uses the system font; keep the two in sync.
+service miuicamera_wmfont /system/bin/sh /vendor/bin/miuicamera_wmfontd.sh daemon
+    class late_start
+    user root
+    group root
+    seclabel u:r:miuicamera_wmfont:s0

@@ -1,0 +1,29 @@
+type miuicamera_wmfont, domain;
+
+allow init miuicamera_wmfont:process transition;
+allow miuicamera_wmfont system_file_type:file { execute execute_no_trans read open getattr };
+allow miuicamera_wmfont system_file:dir { search open getattr };
+allow miuicamera_wmfont self:capability sys_admin;
+
+# resolve the font the user selected
+allow miuicamera_wmfont font_data_file:dir { search read open getattr };
+allow miuicamera_wmfont font_data_file:file { read open getattr };
+allow miuicamera_wmfont system_data_file:dir { search read open getattr };
+allow miuicamera_wmfont system_file:file { read open getattr };
+
+# remember what is currently mounted
+allow miuicamera_wmfont vendor_camera_data_file:dir { search write add_name create open getattr };
+allow miuicamera_wmfont vendor_camera_data_file:file { create write read open getattr };
+
+# check whether the bind mounts are still up (they do not survive a reboot)
+allow miuicamera_wmfont proc:file { read open getattr };
+
+# point the watermark plugin's hardcoded typefaces at it
+allow miuicamera_wmfont font_data_file:file mount;
+allow miuicamera_wmfont odm_file:file { mounton unmount };
+
+# reload the provider's cached typefaces
+allow miuicamera_wmfont ctl_default_prop:property_service set;
+
+# the provider reads the mounted font
+allow hal_camera_default font_data_file:file { read open getattr map };
