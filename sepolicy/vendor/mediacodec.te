@@ -1,0 +1,25 @@
+# Dyper / MIUI Camera video recording fix.
+#
+# The Xiaomi audio Codec2 component store
+# (vendor/xiaomi/proprietary/audiocommon/ccode2, service
+# android.hardware.media.c2-mi-service / init.svc vendor-mi-media-c2-hal) runs
+# in the mediacodec domain and registers
+# android.hardware.media.c2.IComponentStore/vendor0_software under the
+# default_android_service label. When that add is denied the store never
+# registers, the camera recorder blocks forever in
+# ServiceManagerCppClient:getService(vendor0_software) waiting for an audio
+# encoder, and video recording never actually starts (the mode switches in the
+# UI but no file is written).
+#
+# Verified enforcing 2026-10-13: without these rules dmesg shows
+#   avc: denied { add } scontext=u:r:mediacodec \
+#        tcontext=u:object_r:default_android_service tclass=service_manager
+# and "service check .../vendor0_software" returns "not found"; with them the
+# store registers on boot and a real .mp4 is recorded.
+#
+# NOTE: default_android_service:service_manager add is covered by a base
+# neverallow in some AOSP revisions. If this build rejects the add line, declare
+# a dedicated service type for IComponentStore/vendor0_software in
+# service_contexts and grant add on that type instead.
+allow mediacodec default_android_service:service_manager add;
+allow mediacodec default_android_service:service_manager find;
